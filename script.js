@@ -30,7 +30,7 @@ const sites=[...document.querySelectorAll('.site')],N=sites.length;let cur=0;
 sites.forEach(s=>{const v=s.querySelector('video.clip');if(v){v.removeAttribute('autoplay');v.preload='metadata';v.pause()}});
 const place=()=>{const on=$('#p-dev').style.display=='flex';sites.forEach((s,i)=>{let d=((i-cur)%N+N)%N;if(d>N/2)d-=N;const a=Math.abs(d),g=Math.sign(d);
 s.classList.toggle('mid',!d);
-const vd=s.querySelector('video.clip');if(vd){const w=on&&!d&&SND&&vd.hasAttribute('data-aud');vd.muted=!w;if(on&&a<2){vd.play().catch(()=>{vd.muted=true;if(w)need=true;vd.play().catch(()=>{})})}else vd.pause()}
+const vd=s.querySelector('video.clip');if(vd){const w=on&&!d&&SND&&vd.hasAttribute('data-aud');vd.muted=!w;if(on&&a<2){vd.preload='auto';vd.play().catch(()=>{vd.muted=true;if(w)need=true;vd.play().catch(()=>{})})}else vd.pause()}
 s.style.zIndex=5-Math.min(a,4);s.style.opacity=a>2?0:1;s.style.pointerEvents=a>2?'none':'';s.tabIndex=d?-1:0;
 s.style.transform=`translateX(calc(-50% + ${g*[0,350,540,600][Math.min(a,3)]}*var(--u))) rotateY(${-g*(a?a==1?24:34:0)}deg) scale(${[1,.82,.68,.6][Math.min(a,3)]})`;
 /* iframe demo hanya dimuat untuk kartu tengah, dikosongkan lagi saat kartu bergeser */
@@ -57,14 +57,14 @@ const paint=[];
 const big=src=>{const d=document.createElement('div');d.className='zoom';d.innerHTML=`<video src="${src}" controls autoplay loop playsinline></video><button>✕ Tutup</button>`;d.querySelector('button').onclick=()=>d.remove();document.body.append(d)};
 const SH=[];
 for(const id in VID){const L=VID[id],n=L.length,st=document.createElement('div');st.id=id;st.className='vs';st.style.display=id=='v-yt'?'none':'block';
-st.innerHTML=L.map((v,i)=>`<div class="vc" style="width:calc(${v.w}*var(--u));aspect-ratio:${v.fw}/${v.fh}"><em>▶ ${v.ig?v.l:'YouTube'} ${i+1}</em>${v.file?`<video src="${v.file}" muted loop playsinline onerror="VIDEO_FALLBACK(this)"></video>`:''}${v.img?`<img src="${v.img}" alt="" loading="lazy" onerror="this.remove()">`:''}</div>`).join('')+'<button class="nav" style="left:1%" aria-label="Sebelumnya">‹</button><button class="nav" style="right:1%" aria-label="Berikutnya">›</button><div class="ask" hidden><div><p>Mau lihat video ini?</p><a class="btn yes" target="_blank" rel="noopener">Ya, lihat</a><button class="no">Engga</button></div></div>';
+st.innerHTML=L.map((v,i)=>`<div class="vc" style="width:calc(${v.w}*var(--u));aspect-ratio:${v.fw}/${v.fh}"><em>▶ ${v.ig?v.l:'YouTube'} ${i+1}</em>${v.file?`<video src="${v.file}" poster="${v.file.replace(/\.mp4$/,'.jpg')}" preload="metadata" muted loop playsinline onerror="VIDEO_FALLBACK(this)"></video>`:''}${v.img?`<img src="${v.img}" alt="" loading="lazy" onerror="this.remove()">`:''}</div>`).join('')+'<button class="nav" style="left:1%" aria-label="Sebelumnya">‹</button><button class="nav" style="right:1%" aria-label="Berikutnya">›</button><div class="ask" hidden><div><p>Mau lihat video ini?</p><a class="btn yes" target="_blank" rel="noopener">Ya, lihat</a><button class="no">Engga</button></div></div>';
 $('#p-vid').append(st);const c=[...st.querySelectorAll('.vc')],q=st.querySelector('.ask'),y=q.querySelector('.yes');let k=0;c.forEach((e,i)=>e._v=L[i]);
-const show=()=>{const on=$('#p-vid').style.display=='flex'&&st.style.display!='none'&&inView;c.forEach((e,i)=>{let d=((i-k)%n+n)%n;if(d>n/2)d-=n;const a=Math.abs(d),g=Math.sign(d),v=L[i];
+const show=()=>{const shown=$('#p-vid').style.display=='flex'&&st.style.display!='none',on=shown&&inView;c.forEach((e,i)=>{let d=((i-k)%n+n)%n;if(d>n/2)d-=n;const a=Math.abs(d),g=Math.sign(d),v=L[i];
 e.classList.toggle('mid',!d);e.style.zIndex=5-Math.min(a,4);e.style.opacity=a>2?0:1;e.style.pointerEvents=a>2?'none':'';
 const x=id=='v-yt'?[0,430,600,640]:[0,330,500,560];
 e.style.transform=`translate(-50%,-50%) translateX(calc(${g*x[Math.min(a,3)]}*var(--u))) rotateY(${-g*(a?a==1?24:34:0)}deg) scale(${[1,.72,.6,.5][Math.min(a,3)]})`;
 let f=e.querySelector('iframe');
-const vd=e.querySelector('video');if(vd){vd.muted=!(SND&&v.aud&&!d&&on);on&&a<3?vd.play().catch(()=>{vd.muted=true;need=true;vd.play().catch(()=>{})}):vd.pause()}
+const vd=e.querySelector('video');if(vd){const snd=SND&&v.aud&&!d&&on;if(a<3)vd.preload='auto';vd.muted=!snd;shown&&a<3?vd.play().catch(()=>{vd.muted=true;if(snd)need=true;vd.play().catch(()=>{})}):vd.pause()}
 if(!v.file&&v.src&&on&&!blocked&&!f&&(id=='v-yt'?!d:a<2)){f=document.createElement('iframe');f.src=v.src;f.title=v.l;f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';f.allowFullscreen=true;f.style.width=v.fw+'px';f.style.height=v.fh+'px';e.append(f)}
 else if(f&&d&&(id=='v-yt'||a>1||!on))f.remove();
 else if(f&&!on)f.remove();
@@ -73,13 +73,8 @@ q.hidden=true};SH.push(show);
 q.querySelector('.no').onclick=()=>q.hidden=true;
 c.forEach((e,i)=>e.onclick=()=>{if(!e.classList.contains('mid')){k=i;show()}else{const v=L[i];v.url?y.href=v.url:y.removeAttribute('href');y.onclick=()=>{q.hidden=true;if(!v.url&&v.file)big(v.file)};q.hidden=false}});
 st.querySelectorAll('.nav').forEach((b,j)=>b.onclick=()=>{k=(k+(j?1:-1)+n)%n;show()});paint.push(show);show()}
-const tip=document.createElement('button');
-tip.textContent='🔊 Ketuk untuk suara';
-tip.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;padding:10px 18px;border-radius:999px;border:1px solid #ff6f91;background:#ffe9ee;color:#4a0a1e;font:inherit;cursor:pointer;display:none;box-shadow:0 6px 20px rgba(0,0,0,.2)';
-document.body.append(tip);
-const chk=()=>{tip.style.display=need&&inView?'block':'none'};
-const all=()=>{paint.forEach(f=>f());setTimeout(chk,300)};
-tip.onclick=()=>{need=false;all();place();tip.style.display='none'};
+/* semua video langsung diputar (muted) begitu halaman dibuka, suara menyala otomatis saat bagian video terlihat */
+const all=()=>paint.forEach(f=>f());
 new IntersectionObserver(([e])=>{inView=e.isIntersecting;all()},{threshold:.35}).observe($('#p-vid'));
 /* file video lokal tidak ada / gagal dimuat -> tile otomatis memakai embed YouTube/Instagram dari link */
 /* tulis alasan di kartu kalau video lokal gagal: tidak ditemukan atau codec tidak didukung */
@@ -94,7 +89,8 @@ addEventListener('securitypolicyviolation',()=>{if(blocked)document.querySelecto
 $('#vsel').onchange=e=>{for(const id in VID)$('#'+id).style.display=id==e.target.value?'block':'none';all()};
 document.querySelectorAll('.tray b').forEach(b=>{b.addEventListener('pointerdown',()=>b.classList.add('hit'));['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>setTimeout(()=>b.classList.remove('hit'),120)))});
 
-['pointerup','click','keydown','touchend'].forEach(ev=>addEventListener(ev,()=>{if(need){need=false;all();place();tip.style.display='none'}},{passive:true}));
+/* interaksi pertama pengunjung (klik/tap/tombol) membuka izin suara, tanpa tombol */
+['pointerup','click','keydown','touchend'].forEach(ev=>addEventListener(ev,()=>{if(need){need=false;all();place()}},{passive:true}));
 
 /* saat halaman dibuka, langsung pilih tab Video Editor (seperti referensi pertama) */
 [...document.querySelectorAll('.tabs button')].find(b=>b.textContent.trim()=='Video Editor')?.click();
