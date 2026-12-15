@@ -1,0 +1,52 @@
+/* ===== Page transition ===== */
+#pt{position:fixed;inset:0;z-index:3000;background:linear-gradient(160deg,#A93054,#3F0016);pointer-events:none;animation:ptout .8s cubic-bezier(.7,0,.2,1) .15s both}
+@keyframes ptout{to{transform:translateY(-100%);visibility:hidden}}
+/* ===== Skeleton shimmer + loading ===== */
+@keyframes shim{to{background-position:-200% 0}}
+.sk{background:linear-gradient(100deg,#fbe0e7 30%,#fff5f7 50%,#fbe0e7 70%) 0 0/200% 100%!important;animation:shim 1.3s linear infinite}
+figure.sk{min-height:160px}
+#ld{position:fixed;inset:0;z-index:2500;background:#fff;display:grid;place-items:center;transition:opacity .6s,visibility 0s .6s}
+#ld.out{opacity:0;visibility:hidden}
+.ld-in{width:min(80vw,420px);display:flex;flex-direction:column;align-items:center;gap:14px}
+.ld-in i.sk{display:block}
+.ld-in .c{width:110px;height:110px;border-radius:50%}
+.ld-in .l{height:14px;border-radius:8px;width:var(--w)}
+.ld-row{display:flex;gap:10px;width:100%;margin-top:8px}.ld-row .p{flex:1;height:38px;border-radius:99px}
+.ld-t{margin-top:10px;font:700 18px Fredoka,sans-serif;letter-spacing:.3em;background:linear-gradient(100deg,#A93054 30%,#FB6F92 50%,#A93054 70%) 0 0/200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shim 1.3s linear infinite}
+/* ===== Masking text ===== */
+.mw{display:inline-block;overflow:hidden;vertical-align:bottom;padding:.12em .04em;margin:-.12em -.04em}
+.mi{display:inline-block;transform:translateY(115%);transition:transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i)*55ms)}
+.in .mi{transform:none}
+/* ===== Ripple + press ===== */
+.tabs button,.btn,.bar button,.ask .no{position:relative}
+.tabs button,.btn,.nav,.bar button,.ask .no{overflow:hidden}
+.btn{display:inline-block}
+.rpl{position:absolute;border-radius:50%;background:#fff8;transform:scale(0);animation:rp .65s ease-out forwards;pointer-events:none}
+@keyframes rp{to{transform:scale(1);opacity:0}}
+/* ===== Tombol tab: isi warna menyapu saat hover (seperti Figma) ===== */
+.tabs button,.bar button{background:linear-gradient(var(--p),var(--p)) left/0 100% no-repeat,var(--s);transition:background-size .4s cubic-bezier(.2,.7,.2,1),transform .2s,box-shadow .25s,scale .15s}
+.tabs button.on,.bar button[aria-pressed=true]{background:var(--p)}
+.tabs button:active,.bar button:active{scale:.93}
+.nav{transition:scale .15s,background .25s}.nav:active{scale:.88}
+.btn{transition:background .25s,scale .15s}.btn:active{scale:.92}
+#ct .chip{transition:translate 1s cubic-bezier(.2,.8,.2,1),opacity .8s,scale .2s,border-color .25s}.chip:active{scale:.93}
+/* ===== Card hover + press ===== */
+.stage .card{transition:transform .4s,scale .25s,filter .25s,box-shadow .25s}
+#p-dev .site{transition:transform .4s,opacity .4s,scale .25s}
+.vs .vc{transition:transform .4s,opacity .4s,scale .25s,box-shadow .25s}
+.rw img{transition:transform .25s,scale .2s}
+figure{transition:transform .25s,scale .2s}
+.stage .card:active,#p-dev .site:active,.vs .vc:active{scale:.95;filter:brightness(.94)}
+.rw img:active,figure:active{scale:.96}
+.fd:active{transform:translateY(-3px) scale(.96)}
+@media(hover:hover){
+.tabs button:not(.on):hover,.bar button:not([aria-pressed=true]):hover{background-size:100% 100%;transform:translateY(-3px);box-shadow:0 10px 20px #fb6f9255}
+.nav:hover{background:var(--m)}.btn:hover{background:var(--m)}.chip:hover{border-color:var(--p)}
+.stage .card:hover{scale:1.05;filter:brightness(1.06) saturate(1.12);box-shadow:0 24px 46px #3f001666}
+#p-dev .site:hover{scale:1.04}
+.vs .vc:hover{scale:1.04;box-shadow:0 20px 40px #3f001655}}
+@media(prefers-reduced-motion:reduce){#pt,#ld{display:none}.mi{transform:none;transition:none}.sk,.ld-t{animation:none}}
+
+.sk{background:none!important;animation:none!important}figure.sk{min-height:0}
+
+.vmiss{position:absolute;left:8px;right:8px;bottom:8px;z-index:6;background:#3f0016ee;color:#fff;font:600 12px 'Plus Jakarta Sans',sans-serif;padding:6px 8px;border-radius:8px;text-align:center;pointer-events:none;line-height:1.35}

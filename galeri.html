@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Galeri Agni Amalia Putri</title>
+<meta name="claude:search" content="Halaman galeri semua karya portofolio: foto album, desain feed dan story, proyek web, sosial media, serta video potret dan landscape. Bisa disaring per kategori dan dibuka layar penuh.">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Plus+Jakarta+Sans:wght@400;700&family=Shrikhand&display=swap" rel="stylesheet">
+<style>
+:root{--d:#3F0016;--m:#A93054;--p:#FB6F92;--s:#FFECEE;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;color:var(--d);font-family:'Plus Jakarta Sans',sans-serif}
+header{text-align:center;padding:28px 4vw 8px;position:relative}
+.back{position:absolute;left:4vw;top:30px;color:var(--m);font-weight:700;text-decoration:none;padding:8px 16px;border-radius:99px;background:var(--s)}
+h1{font:400 clamp(44px,8vw,90px)/1.1 Shrikhand,serif;color:var(--m);padding-top:44px}
+#cnt{color:var(--d);margin-top:4px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:14px 4vw;background:#fffe;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.bar button{font:700 15px Fredoka,sans-serif;color:var(--d);padding:9px 18px;border-radius:99px;background:var(--s);border:1px solid #fb6f9299;cursor:pointer}
+.bar button[aria-pressed=true]{background:var(--p);border-color:var(--d)}
+.bar small{opacity:.7;margin-left:4px;font-family:'Plus Jakarta Sans'}
+button:focus-visible,a:focus-visible{outline:3px solid var(--m)}
+#gr{columns:230px;column-gap:14px;max-width:1200px;margin:auto;padding:16px 4vw 60px}
+figure{position:relative;break-inside:avoid;margin:0 0 14px;border-radius:12px;overflow:hidden;background:var(--s);box-shadow:0 6px 18px #3f001633;cursor:pointer;transition:transform .25s}
+figure:hover{transform:translateY(-4px)}
+figure img{display:block;width:100%;height:auto}
+figure video{display:block;width:100%;height:auto;pointer-events:none;background:#000}
+.pl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:#fffd;color:var(--m);display:grid;place-items:center;font-style:normal;padding-left:3px}
+figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 12px 10px;background:linear-gradient(transparent,#3f0016cc);color:#fff;font-weight:700;font-size:14px}
+#lb{position:fixed;inset:0;z-index:50;background:#000e;display:flex;align-items:center;justify-content:center;padding:56px 16px}
+#lb[hidden]{display:none}
+#lb .in img,#lb .in video{max-width:92vw;max-height:80vh;display:block;border-radius:8px}
+#lb button,#lb a{position:absolute;border:0;border-radius:99px;background:#fff;color:var(--m);font:700 20px 'Plus Jakarta Sans';cursor:pointer;text-decoration:none}
+#lx{top:calc(14px + env(safe-area-inset-top,0px));right:16px;width:44px;height:44px}
+#lp,#ln{top:50%;width:44px;height:44px}#lp{left:10px}#ln{right:10px}
+.go{bottom:calc(16px + env(safe-area-inset-bottom,0px));padding:10px 22px;font-size:15px!important}
+.go[hidden]{display:none}
+@media(max-width:600px){#gr{columns:2;column-gap:10px}figure{margin-bottom:10px;border-radius:10px}.bar{padding:10px 3vw;gap:8px}.bar button{font-size:13px;padding:7px 12px}.back{top:16px;padding:6px 12px}h1{padding-top:40px}}
+</style>
+<link rel="stylesheet" href="fx.css">
+</head>
+<body>
+<div id="pt"></div>
+<div id="ld" aria-hidden="true"><div class="ld-in"><i class="sk c"></i><i class="sk l" style="--w:60%"></i><i class="sk l" style="--w:80%"></i><i class="sk l" style="--w:45%"></i><div class="ld-row"><i class="sk p"></i><i class="sk p"></i><i class="sk p"></i></div><p class="ld-t">LOADING</p></div></div>
+<header><a class="back" href="index.html">‹ Kembali</a><h1 class="mk">Galeri</h1><p id="cnt"></p></header>
+<nav class="bar" id="bar"></nav>
+<main id="gr"></main>
+<div id="lb" hidden><div class="in"></div><a class="go" target="_blank" rel="noopener" hidden></a><button id="lp" aria-label="Sebelumnya">‹</button><button id="ln" aria-label="Berikutnya">›</button><button id="lx" aria-label="Tutup">✕</button></div>
+<script src="fx.js"></script>
+<script>
+const D=[{"k": "foto", "s": "assets/img/album-1.jpg", "t": "Foto album 1"}, {"k": "foto", "s": "assets/img/album-2.jpg", "t": "Foto album 2"}, {"k": "foto", "s": "assets/img/album-3.jpg", "t": "Foto album 3"}, {"k": "foto", "s": "assets/img/album-4.jpg", "t": "Foto album 4"}, {"k": "foto", "s": "assets/img/album-5.jpg", "t": "Foto album 5"}, {"k": "foto", "s": "assets/img/album-6.jpg", "t": "Foto album 6"}, {"k": "feed", "s": "assets/img/foto-02.jpg", "t": "Desain feed 1"}, {"k": "feed", "s": "assets/img/foto-03.jpg", "t": "Desain feed 2"}, {"k": "feed", "s": "assets/img/foto-04.jpg", "t": "Desain feed 3"}, {"k": "feed", "s": "assets/img/d-feed-01.jpg", "t": "Desain feed 4"}, {"k": "feed", "s": "assets/img/d-feed-02.jpg", "t": "Desain feed 5"}, {"k": "feed", "s": "assets/img/d-feed-03.jpg", "t": "Desain feed 6"}, {"k": "feed", "s": "assets/img/d-feed-04.jpg", "t": "Desain feed 7"}, {"k": "feed", "s": "assets/img/d-feed-05.jpg", "t": "Desain feed 8"}, {"k": "feed", "s": "assets/img/d-feed-06.jpg", "t": "Desain feed 9"}, {"k": "feed", "s": "assets/img/d-feed-07.jpg", "t": "Desain feed 10"}, {"k": "feed", "s": "assets/img/d-feed-08.jpg", "t": "Desain feed 11"}, {"k": "story", "s": "assets/img/foto-05.jpg", "t": "Desain story 1"}, {"k": "story", "s": "assets/img/foto-06.jpg", "t": "Desain story 2"}, {"k": "story", "s": "assets/img/d-story-01.jpg", "t": "Desain story 3"}, {"k": "story", "s": "assets/img/d-story-02.jpg", "t": "Desain story 4"}, {"k": "story", "s": "assets/img/d-story-03.jpg", "t": "Desain story 5"}, {"k": "web", "s": "assets/poster/video-02.jpg", "v": "assets/vidio/video-02.mp4", "t": "Mini Games for You", "u": "https://candid-speculoos-b8a69b.netlify.app/"}, {"k": "web", "s": "assets/poster/video-03.jpg", "v": "assets/vidio/video-03.mp4", "t": "Special Message Gift Card", "u": "https://steady-caramel-81076c.netlify.app/"}, {"k": "web", "s": "assets/poster/video-04.jpg", "v": "assets/vidio/video-04.mp4", "t": "Feed Our Cat", "u": "https://comforting-pie-2a545e.netlify.app/"}, {"k": "web", "s": "assets/poster/video-05.jpg", "v": "assets/vidio/video-05.mp4", "t": "Love Corner", "u": "https://cool-biscochitos-1f2c04.netlify.app/"}, {"k": "web", "s": "assets/poster/happy_aniversery.jpg", "v": "assets/vidio/happy_aniversery.mp4", "t": "Happy Anniversary", "u": "https://mensive1.netlify.app/"}, {"k": "web", "s": "assets/poster/aniversery_run.jpg", "v": "assets/vidio/aniversery_run.mp4", "t": "Anniversary Run", "u": "https://runmensivegirl.netlify.app/"}, {"k": "web", "s": "assets/poster/video-06.jpg", "v": "assets/vidio/video-06.mp4", "t": "Capit Hadiah", "u": "https://capitboy.netlify.app/"}, {"k": "web", "s": "assets/poster/video-07.jpg", "v": "assets/vidio/video-07.mp4", "t": "Birthday Candle Card", "u": "https://cakecardgirl.netlify.app/"}, {"k": "web", "s": "assets/poster/video-08.jpg", "v": "assets/vidio/video-08.mp4", "t": "Birthday Prayer Box", "u": "https://cakebentogirl.netlify.app/"}, {"k": "web", "s": "assets/poster/video-09.jpg", "v": "assets/vidio/video-09.mp4", "t": "Setiap Bunga, Satu Cerita", "u": "https://flowerstorygirl.netlify.app/"}, {"k": "web", "s": "assets/poster/video-10.jpg", "v": "assets/vidio/video-10.mp4", "t": "Museum Istana 3D", "u": "https://museum3d-five.vercel.app/"}, {"k": "web", "s": "assets/poster/beruang.jpg", "v": "assets/vidio/beruang.mp4", "t": "Untukmu", "u": "https://quis-confesst.vercel.app/"}, {"k": "web", "s": "assets/poster/video-12.jpg", "v": "assets/vidio/video-12.mp4", "t": "Magic Tiles Mini", "u": "https://magic-tiles-confess.vercel.app/"}, {"k": "sosmed", "s": "assets/img/foto-07.jpg", "t": "Instagram monstera.eatery", "u": "https://www.instagram.com/monstera.eatery/"}, {"k": "sosmed", "s": "assets/img/foto-08.jpg", "t": "Instagram monstera.eatery", "u": "https://www.instagram.com/monstera.eatery/"}, {"k": "potret", "s": "assets/poster/video-13.jpg", "v": "assets/vidio/video-13.mp4", "t": "Video potret 1"}, {"k": "potret", "s": "assets/poster/video-14.jpg", "v": "assets/vidio/video-14.mp4", "t": "Video potret 2"}, {"k": "potret", "s": "assets/poster/video-15.jpg", "v": "assets/vidio/video-15.mp4", "t": "Video potret 3"}, {"k": "potret", "s": "assets/poster/video-16.jpg", "v": "assets/vidio/video-16.mp4", "t": "Video potret 4"}, {"k": "potret", "s": "assets/poster/video-17.jpg", "v": "assets/vidio/video-17.mp4", "t": "Video potret 5"}, {"k": "potret", "s": "assets/poster/video-18.jpg", "v": "assets/vidio/video-18.mp4", "t": "Video potret 6"}, {"k": "potret", "s": "assets/poster/video-19.jpg", "v": "assets/vidio/video-19.mp4", "t": "Video potret 7"}, {"k": "potret", "s": "assets/poster/video-20.jpg", "v": "assets/vidio/video-20.mp4", "t": "Video potret 8"}, {"k": "potret", "s": "assets/poster/video-21.jpg", "v": "assets/vidio/video-21.mp4", "t": "Video potret 9"}, {"k": "potret", "s": "assets/poster/video-22.jpg", "v": "assets/vidio/video-22.mp4", "t": "Video potret 10"}, {"k": "potret", "s": "assets/poster/video-23.jpg", "v": "assets/vidio/video-23.mp4", "t": "Video potret 11"}, {"k": "potret", "s": "assets/poster/video-24.jpg", "v": "assets/vidio/video-24.mp4", "t": "Video potret 12"}, {"k": "potret", "s": "assets/poster/new-p13.jpg", "v": "assets/vidio/new-p13.mp4", "t": "Video potret 13"}, {"k": "potret", "s": "assets/poster/new-p15.jpg", "v": "assets/vidio/new-p15.mp4", "t": "Video potret 14"}, {"k": "potret", "s": "assets/poster/new-p16.jpg", "v": "assets/vidio/new-p16.mp4", "t": "Video potret 15"}, {"k": "land", "s": "assets/poster/v1.jpg", "v": "assets/vidio/v1.mp4", "t": "Video landscape 1", "u": "https://youtu.be/XTj8h-yW4rs"}, {"k": "land", "s": "assets/poster/v2.jpg", "v": "assets/vidio/v2.mp4", "t": "Video landscape 2", "u": "https://youtu.be/J6_ZkTAhGFQ"}, {"k": "land", "s": "assets/poster/v3.jpg", "v": "assets/vidio/v3.mp4", "t": "Video landscape 3", "u": "https://youtu.be/uqhyqQMLD5M"}, {"k": "land", "s": "assets/poster/v7.jpg", "v": "assets/vidio/v7.mp4", "t": "Video landscape 4", "u": "https://www.instagram.com/reel/DXfsbvEzUMN/"}, {"k": "land", "s": "assets/poster/v8.jpg", "v": "assets/vidio/v8.mp4", "t": "Video landscape 5", "u": "https://www.instagram.com/reel/DVlZtkvkpnF/"}];
+const K=[['all','Semua'],['foto','Foto'],['feed','Desain feed'],['story','Desain story'],['web','Web'],['sosmed','Sosial media'],['potret','Video potret'],['land','Video landscape']],$=s=>document.querySelector(s),LB=$('#lb');
+let f='all',cur=[],ix=0;
+$('#cnt').textContent=D.length+' karya';
+function bar(){$('#bar').innerHTML=K.map(([k,n])=>`<button data-k="${k}" aria-pressed="${k==f}">${n}<small>${k=='all'?D.length:D.filter(x=>x.k==k).length}</small></button>`).join('');$('#bar').querySelectorAll('button').forEach(b=>b.onclick=()=>{f=b.dataset.k;bar();draw()})}
+function pf(i){const g=i.closest('figure');if(!g||!g.dataset.v){i.remove();return}const v=document.createElement('video');v.src=g.dataset.v+'#t=0.5';v.preload='metadata';v.muted=true;v.playsInline=true;i.replaceWith(v)}
+function draw(){cur=D.filter(x=>f=='all'||x.k==f);$('#gr').innerHTML=cur.map((x,i)=>`<figure data-i="${i}" data-px="in"${x.v?` data-v="${x.v}"`:''}><img loading="lazy" src="${x.s}" alt="${x.t}" onerror="pf(this)">${x.v?'<i class="pl">▶</i>':''}${x.u?`<figcaption>${x.t}</figcaption>`:''}</figure>`).join('');$('#gr').querySelectorAll('figure').forEach(e=>e.onclick=()=>open_(+e.dataset.i));window.FX&&FX.refresh()}
+function open_(i){ix=(i+cur.length)%cur.length;const x=cur[ix],g=LB.querySelector('.go');LB.querySelector('.in').innerHTML=x.v?`<video src="${x.v}" controls autoplay loop playsinline></video>`:`<img src="${x.s}" alt="${x.t}">`;
+if(x.u){g.href=x.u;g.textContent=x.k=='web'?'Buka demo':/youtu/.test(x.u)?'Buka YouTube':'Buka Instagram';g.hidden=false}else g.hidden=true;LB.hidden=false}
+const close_=()=>{LB.hidden=true;LB.querySelector('.in').innerHTML=''};
+$('#lx').onclick=close_;$('#lp').onclick=()=>open_(ix-1);$('#ln').onclick=()=>open_(ix+1);LB.onclick=e=>{if(e.target==LB)close_()};
+addEventListener('keydown',e=>{if(LB.hidden)return;if(e.key=='Escape')close_();if(e.key=='ArrowLeft')open_(ix-1);if(e.key=='ArrowRight')open_(ix+1)});
+bar();draw();
+</script>
+</body>
+</html>
